@@ -1,0 +1,56 @@
+/* Custom Presentation Feature Asset History Styles */
+body {
+    background-color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Highlight Discount Banner Colors */
+.bg-light-yellow {
+    background-color: #fef9c3 !important;
+}
+
+/* Catalog Card Layout Enhancements */
+.catalog-card {
+    border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 12px;
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.catalog-image-placeholder {
+    height: 200px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Custom Asset Layout Lists for Cart Items */
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tracking-wide {
+    letter-spacing: 0.5px;
+}
+
+/* Mobile responsive constraints optimization via Media Queries */
+@media (max-width: 768px) {
+    .catalog-image-placeholder {
+        height: 160px;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+}

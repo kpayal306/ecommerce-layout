@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Layout | Shopping Catalog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Layout Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Intuitive Core Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="#"><i class="fas fa-shopping-bag me-2"></i>TrendVibe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Catalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <!-- Secure User Authentication Trigger Button -->
+                    <button class="btn btn-outline-light me-3 btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal" id="auth-status-btn">
+                        <i class="fas fa-user me-1"></i> Sign In
+                    </button>
+                    <!-- Shopping Cart View Trigger -->
+                    <button class="btn btn-warning position-relative btn-sm fw-bold" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="fas fa-shopping-cart me-1"></i> Cart
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-counter">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marketing Promotional Banner with Price Discount Displays -->
+    <div class="bg-light-yellow text-dark py-3 border-bottom text-center">
+        <p class="m-0 fw-bold fs-6 tracking-wide">
+            <i class="fas fa-percentage text-danger me-1"></i> Summer Clearance Special: Use Code <span class="badge bg-danger">TREND20</span> to grab an instant 20% discount on final pricing!
+        </p>
+    </div>
+
+    <!-- Core End-to-End Shopping Catalog Grid Area -->
+    <main class="container my-5">
+        <h2 class="fw-bold mb-4 border-bottom pb-2 text-dark">Trending Product Catalog</h2>
+        <div class="row g-4" id="catalog-grid">
+            <!-- Programmed dynamic layout modules injected via JavaScript will load here -->
+        </div>
+    </main>
+
+    <!-- Interactive Shopping Cart Sliding Panel Container -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel"><i class="fas fa-shopping-cart me-2 text-warning"></i>Your Selected Items</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-canvas dismiss="offcanvas" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <!-- Dynamic Cart Items Component List -->
+            <div id="cart-items-container" class="overflow-y-auto mb-3">
+                <p class="text-muted text-center py-5" id="empty-cart-msg">Your shopping cart is currently empty.</p>
+            </div>
+            
+            <!-- Structural Summary Calculations Segment -->
+            <div class="border-top pt-3 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted">Catalog Subtotal:</span>
+                    <span class="fw-bold fs-5" id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2 text-success">
+                    <span>Applied Coupon (20% Off):</span>
+                    <span class="fw-bold" id="cart-discount">-$0.00</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold fs-5 text-dark">Final Payable Price:</span>
+                    <span class="fw-bold fs-4 text-primary" id="cart-total">$0.00</span>
+                </div>
+                <button class="btn btn-warning w-100 fw-bold py-2 text-uppercase tracking-wider" id="checkout-btn" disabled>
+                    Proceed to Execution Flow
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-Side Secure User Authentication Input Modal Box -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-lock me-2 text-warning"></i>Secure User Access</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="auth-login-form" novalidate>
+                        <div class="mb-3">
+                            <label for="authEmail" class="form-label small fw-bold text-muted">Registered Email Address</label>
+                            <input type="email" class="form-control py-2" id="authEmail" placeholder="name@example.com" required>
+                            <div class="invalid-feedback">Please provide a valid structural email payload.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="authPassword" class="form-label small fw-bold text-muted">Security Password</label>
+                            <input type="password" class="form-control py-2" id="authPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                            <div class="invalid-feedback">Security password must be at least 6 structural characters long.</div>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 py-2 fw-bold mt-2">Validate Authentication</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core Application Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>
